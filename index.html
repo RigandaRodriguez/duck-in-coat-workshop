@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Утка в пальто</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "DM Sans", Arial, sans-serif;
+      color: #233d35;
+      background: #f7f3e8;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 76rem; margin: auto; padding: clamp(1.25rem, 5vw, 5rem); }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1.5rem;
+      align-items: start;
+      padding: clamp(1.5rem, 5vw, 4rem);
+      border-radius: 1.25rem;
+      background: #203f35;
+      color: #fff7df;
+    }
+    h1, h2 { font-family: "PT Serif", Georgia, serif; font-weight: normal; margin: 0; }
+    h1 { font-size: clamp(3.25rem, 7.5vw, 6.6rem); line-height: 1; letter-spacing: -.055em; }
+    h1 span { display: inline-block; font-style: italic; }
+    .offer { max-width: 29ch; font-size: clamp(1.12rem, 2vw, 1.5rem); line-height: 1.4; margin: 1.5rem 0; }
+    button {
+      font: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      font-weight: 700;
+      font-size: 1.125rem;
+      padding: 1rem 1.5rem;
+      border: 1px solid #ffe4a3;
+      border-radius: .65rem;
+      background: #ffd06a;
+      color: #272d22;
+      box-shadow: 0 4px 0 #9c7033;
+      cursor: pointer;
+    }
+    button:hover { background: #ffde93; }
+    button:active { transform: translateY(2px); box-shadow: 0 2px 0 #9c7033; }
+    button:focus-visible { outline: 3px solid white; outline-offset: 6px; }
+    #recommendation { max-width: 35ch; line-height: 1.5; }
+    #recommendation:not(:empty) {
+      margin-top: 1.5rem;
+      padding: 1rem 1.25rem;
+      border-inline-start: .35rem solid #ddb36d;
+      border-radius: .6rem;
+      background: #fffaf0;
+      color: #233d35;
+      box-shadow: 0 .25rem .75rem #10251c40;
+    }
+    .duck {
+      display: grid;
+      place-items: center;
+      width: clamp(5rem, 15vw, 12rem);
+      aspect-ratio: 1;
+      border: .45rem double #536858;
+      border-radius: 50%;
+      background: #e8edd3;
+      font: clamp(3rem, 9vw, 7rem)/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+      transform: rotate(6deg);
+    }
+    .note {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 1.25rem 3rem;
+      margin-top: 1.75rem;
+      border-bottom: 1px solid #85948a;
+      padding-block: 1.75rem;
+    }
+    h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); }
+    .note p { max-width: 54ch; line-height: 1.6; margin: 0; }
+    @media (max-width: 42rem) {
+      .hero, .note { grid-template-columns: 1fr; }
+      .duck { grid-row: 1; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero" aria-labelledby="brand">
+      <div>
+        <h1 id="brand">Утка <span>в пальто</span></h1>
+        <p class="offer">Два готовых образа с пальто для прогулок по городу</p>
+        <button type="button" aria-controls="recommendation">Подобрать образ <span aria-hidden="true">→</span></button>
+        <div id="recommendation" role="status"></div>
+      </div>
+      <div class="duck" aria-hidden="true">🦆</div>
+    </section>
+    <section class="note" aria-labelledby="tip">
+      <h2 id="tip">Перед прогулкой</h2>
+      <p>Примерьте пальто поверх любимого свитера. Застегните пуговицы и вытяните руки вперёд. Если в плечах свободно, в таком сочетании будет удобно и держать зонт, и нести кофе.</p>
+    </section>
+  </main>
+  <script>
+    const button = document.querySelector('button[aria-controls="recommendation"]');
+    const recommendation = document.getElementById('recommendation');
+    const outfits = [
+      {
+        name: 'Утро у пруда',
+        description: 'Наденьте песочное пальто с синими джинсами и белыми кедами.'
+      },
+      {
+        name: 'Вечер на набережной',
+        description: 'Сочетайте графитовое пальто с бордовым шарфом и чёрными ботинками.'
+      }
+    ];
+    let nextOutfit = 0;
+
+    button.addEventListener('click', () => {
+      const outfit = outfits[nextOutfit];
+      const title = document.createElement('strong');
+      title.textContent = outfit.name;
+      recommendation.replaceChildren(title, document.createElement('br'), outfit.description);
+      nextOutfit = (nextOutfit + 1) % outfits.length;
+    });
+  </script>
+</body>
+</html>
